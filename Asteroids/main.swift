@@ -23,7 +23,9 @@ class AppDelegate: NSObject, NSApplicationDelegate {
         window.backgroundColor = .black
 
         let config = WKWebViewConfiguration()
+        #if DEBUG
         config.preferences.setValue(true, forKey: "developerExtrasEnabled")
+        #endif
 
         webView = WKWebView(frame: .zero, configuration: config)
         webView.setValue(false, forKey: "drawsBackground")
